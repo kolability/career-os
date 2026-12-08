@@ -7,7 +7,7 @@ const pdfFile=(name='CV.pdf')=>new File(['%PDF-1.7\nfixture'],name,{type:'applic
 const item=(str,y=720,hasEOL=false)=>({str,transform:[1,0,0,1,50,y],hasEOL});
 function reader(pages,{password=false,invalid=false}={}){
   const state={destroyed:false,cleaned:0,options:null};
-  return {state,async loadLibrary(){return {getDocument(options){state.options=options;return {promise:password?Promise.reject(Object.assign(new Error('Locked'),{name:'PasswordException'})):invalid?Promise.reject(Object.assign(new Error('Broken'),{name:'InvalidPDFException'})):Promise.resolve({numPages:pages.length,async getPage(n){return {async getTextContent(){return {items:pages[n-1]}},cleanup(){state.cleaned++}}},async destroy(){state.destroyed=true}}),async destroy(){state.destroyed=true}}}}}};
+  return {state,async loadLibrary(){return {getDocument(options){state.options=options;return {promise:password?Promise.reject(Object.assign(new Error('Locked'),{name:'PasswordException'})):invalid?Promise.reject(Object.assign(new Error('Broken'),{name:'InvalidPDFException'})):Promise.resolve({numPages:pages.length,async getPage(n){return {async getTextContent(){return {items:pages[n-1]}},cleanup(){state.cleaned++}}}}),async destroy(){state.destroyed=true}}}}}};
 }
 
 test('text import supports existing formats and refuses oversized or empty content',async()=>{

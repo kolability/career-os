@@ -107,7 +107,8 @@ export async function readEvidenceFile(file, { loadLibrary = loadPdfJs, onProgre
   } finally {
     cancelled = true;
     clearTimeout(timer);
-    if (document) await document.destroy().catch(() => {});
-    else if (loadingTask) await loadingTask.destroy().catch(() => {});
+    // Destroy the loading task: current PDF.js versions do not expose destroy()
+    // on PDFDocumentProxy. Task cleanup also terminates its worker.
+    if (loadingTask) await Promise.resolve(loadingTask.destroy()).catch(() => {});
   }
 }
