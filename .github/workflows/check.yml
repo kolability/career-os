@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: npm install --no-save --package-lock=false --ignore-scripts pdfjs-dist@6.5.438
+      - run: npm run build:vercel
       - run: npm test
       - run: npm run build
       - run: npm run validate

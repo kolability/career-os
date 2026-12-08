@@ -39,7 +39,7 @@ npm run build:vercel
 - Eight creative discipline preferences.
 - On-demand Remotive job discovery, source attribution, six-hour cached feed.
 - Application tracker with manual additions, statuses, and notes.
-- Portfolio evidence input and TXT/Markdown imports.
+- Portfolio evidence input and PDF/TXT/Markdown imports.
 - Transparent keyword-based evidence review with observed requirement counts from retrieved job descriptions.
 - Improvement checklist, saved profile preferences, and JSON export.
 - Vercel: browser-local persistence and JSON export.
@@ -73,12 +73,18 @@ The original Worker remains compatible with private ChatGPT Sites hosting. Sites
 
 ## Verification status
 
-Sixteen automated checks pass, including Vercel output generation, function exports, Node request handling, stateless review, browser-storage mode, identity-header isolation, and feed caching. Both build targets validate locally. Browser rendering, live source availability, and the Vercel deployment still need live verification; mocked source data is used in automated tests.
+Automated backend, import-boundary, and build checks pass, including Vercel output generation, function exports, Node request handling, stateless review, browser-storage mode, identity-header isolation, and feed caching. Both build targets validate locally. PDF extraction boundary tests use injected parser responses; CI additionally installs the pinned PDF.js package to check real two-page and empty PDF fixtures. Those two parser checks are skipped locally when the optional package is absent. Browser rendering, live source availability, and the Vercel deployment still need live verification; mocked source data is used in automated tests.
+
+## PDF import
+
+Upload a text-based PDF CV or case study from the portfolio review page. Limits: 10 MB, 50 pages, and 80,000 extracted characters. Text and Markdown retain the 1 MB limit. The app shows extraction progress and asks before replacing existing evidence. Failed imports preserve the existing text, and partially unreadable files are flagged.
+
+PDF.js 6.5.438 is loaded lazily from jsDelivr with a matching worker version. The PDF bytes remain in the browser; only the extracted text is sent to the app server when Review my evidence is submitted. Internet access to jsDelivr is needed on first import. Scanned documents require OCR, and password-protected documents require an unlocked copy. Imported layouts can differ from the original, so review the text before submitting.
 
 ## Current limits / next milestones
 
 - Evidence review is a keyword check, not an LLM analysis or a visual design evaluation.
-- Portfolio URLs are stored for reference; website crawling and PDF parsing are not implemented.
+- Portfolio URLs are stored for reference; website crawling is not implemented. Scanned PDFs need OCR before importing.
 - Job discovery uses Remotive remote design listings, not a general web search. Location eligibility, salary, work mode, and target seniority are not automatically verified or ranked.
 - Automatic background search, email notifications, and richer matching are not connected yet.
 - Workspace saves use last-write-wins semantics; simultaneous tabs can overwrite edits. Vercel data is browser-local until cloud sync is connected.

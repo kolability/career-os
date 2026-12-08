@@ -11,6 +11,7 @@ test('Vercel build emits a real public index with the application',async()=>{
   execFileSync(process.execPath,['scripts/build-vercel.mjs']);
   const source=await readFile('web/index.html','utf8');
   assert.equal(await readFile('public/index.html','utf8'),source);
+  assert.equal(await readFile('public/document-import.mjs','utf8'),await readFile('web/document-import.mjs','utf8'));
   const config=JSON.parse(await readFile('vercel.json','utf8'));
   assert.equal(config.outputDirectory,'public');
   assert.equal(config.buildCommand,'npm run build:vercel');
